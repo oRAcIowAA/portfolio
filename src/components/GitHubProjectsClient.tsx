@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Code2, ExternalLink, Inbox } from "lucide-react";
 import type { GitHubRepo } from "@/types";
 import ProjectCard from "./ProjectCard";
+import TextScramble from "@/components/TextScramble";
 
 interface Props {
   repos: GitHubRepo[];
@@ -66,10 +67,18 @@ export default function GitHubProjectsClient({ repos, username }: Props) {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="section-heading text-text-primary"
+            className="leading-none"
+            style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
           >
-            Things I&apos;ve{" "}
-            <span className="gradient-text">Built</span>
+            <span className="block text-[clamp(2.5rem,6vw,5rem)] text-text-primary tracking-wider uppercase">
+              <TextScramble
+                text="THINGS I'VE BUILT"
+                immediate={false}
+                speed={32}
+                lockRate={1}
+                delay={100}
+              />
+            </span>
           </motion.h2>
 
           <motion.a

@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 /* ─── Tailwind v4 Theme Tokens ─────────────────────────────────────────── */
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Bebas Neue", "Impact", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
   --color-background: var(--bg-color);
   --color-surface: var(--surface-color);
@@ -75,7 +76,7 @@ body {
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -214,12 +215,20 @@ button {
   box-shadow: 0 8px 25px rgba(79, 114, 255, 0.15);
 }
 
+/* ─── Display / Hero Font (Bebas Neue) ───────────────────────────────── */
+.font-display {
+  font-family: "Bebas Neue", "Impact", sans-serif;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  font-weight: 400; /* Bebas Neue has one weight */
+}
+
 /* ─── Section Heading ────────────────────────────────────────────────── */
 .section-heading {
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 @media (max-width: 768px) {
   .section-heading { font-size: 2rem; }

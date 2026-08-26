@@ -12,6 +12,7 @@ import {
   AlertCircle,
   GitFork,
 } from "lucide-react";
+import TextScramble from "@/components/TextScramble";
 
 const FacebookIcon = (props: { size?: number; className?: string }) => (
   <svg
@@ -114,9 +115,18 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="section-heading text-text-primary mb-4"
+          className="mb-4 leading-none"
+          style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
         >
-          Let&apos;s <span className="gradient-text">Work Together</span>
+          <span className="block text-[clamp(2.5rem,6vw,5rem)] text-text-primary tracking-wider uppercase">
+            <TextScramble
+              text="LET'S WORK TOGETHER"
+              immediate={false}
+              speed={30}
+              lockRate={1}
+              delay={100}
+            />
+          </span>
         </motion.h2>
 
         <motion.p

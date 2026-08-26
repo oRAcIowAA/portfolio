@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Briefcase, GraduationCap, Trophy, Calendar } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { TimelineItem } from "@/types";
+import TextScramble from "@/components/TextScramble";
 
 const ExperienceCanvas = dynamic(() => import("./ExperienceCanvas"), { ssr: false });
 
@@ -135,9 +136,18 @@ export default function Experience() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="section-heading text-text-primary mb-16"
+          className="mb-16 leading-none"
+          style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
         >
-          My <span className="gradient-text">Journey</span>
+          <span className="block text-[clamp(2.5rem,6vw,5rem)] text-text-primary tracking-wider uppercase">
+            <TextScramble
+              text="MY JOURNEY"
+              immediate={false}
+              speed={34}
+              lockRate={1}
+              delay={100}
+            />
+          </span>
         </motion.h2>
 
         {/* Timeline */}

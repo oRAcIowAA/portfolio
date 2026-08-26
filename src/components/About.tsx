@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { User, MapPin, Coffee, Zap } from "lucide-react";
+import TextScramble from "@/components/TextScramble";
 
 const techStack = [
   { name: "PHP", color: "#8b5cf6", icon: "🐘" },
@@ -72,10 +73,18 @@ export default function About() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="section-heading text-text-primary mb-12"
+          className="mb-12 leading-none"
+          style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
         >
-          Crafting digital{" "}
-          <span className="gradient-text">experiences</span>
+          <span className="block text-[clamp(2.5rem,6vw,5rem)] tracking-wider uppercase">
+            <TextScramble
+              text="CRAFTING DIGITAL EXPERIENCES"
+              immediate={false}
+              speed={30}
+              lockRate={1}
+              delay={120}
+            />
+          </span>
         </motion.h2>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
