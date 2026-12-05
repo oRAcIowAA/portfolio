@@ -68,7 +68,13 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const [formState, setFormState] = useState<FormState>("idle");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [errorMessage, setErrorMessage] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+    website: "",
+  });
   const [emailHref, setEmailHref] = useState(
     "mailto:robasowen@gmail.com?subject=Inquiry%20from%20Portfolio&body=Hi%20Owen,%0D%0A%0D%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you%20regarding..."
   );
@@ -83,11 +89,36 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("loading");
+    setErrorMessage("");
 
-    // Simulate send
-    await new Promise((r) => setTimeout(r, 1500));
-    setFormState("success");
-    setForm({ name: "", email: "", message: "" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        setErrorMessage(
+          data?.error || "Failed to send. Please email me directly."
+        );
+        setFormState("error");
+        return;
+      }
+
+      setFormState("success");
+      setForm({ name: "", email: "", message: "", website: "" });
+    } catch {
+      setErrorMessage("Network error. Please try again or email me directly.");
+      setFormState("error");
+    }
   };
 
   return (
@@ -242,7 +273,7 @@ export default function Contact() {
                     <CheckCircle2 size={32} className="text-[#10b981]" />
                   </div>
                   <h4 className="text-lg font-semibold text-text-primary">
-                    Message Sent!
+                    Message sent!
                   </h4>
                   <p className="text-sm text-text-muted">
                     Thanks for reaching out. I&apos;ll get back to you soon.
@@ -256,6 +287,19 @@ export default function Contact() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  {/* Honeypot field for spam bots */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={form.website}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, website: e.target.value }))
+                    }
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label
@@ -307,6 +351,7 @@ export default function Contact() {
                     <textarea
                       id="contact-message"
                       required
+                      maxLength={2000}
                       rows={5}
                       value={form.message}
                       onChange={(e) =>
@@ -320,17 +365,12 @@ export default function Contact() {
                   {formState === "error" && (
                     <div className="flex items-center gap-2 text-sm text-red-400 bg-red-400/10 rounded-lg px-4 py-3">
                       <AlertCircle size={16} />
-                      <span>Failed to send. Please email me directly.</span>
+                      <span>
+                        {errorMessage ||
+                          "Failed to send. Please email me directly."}
+                      </span>
                     </div>
                   )}
-
-                  {/* Warning disclaimer banner */}
-                  <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-2.5 text-xs text-amber-500 leading-relaxed">
-                    <AlertCircle size={15} className="flex-shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Notice:</strong> This form is for visual presentation only and is not connected to any external database or API due to spam prevention and resource costs. If you want to send a message, please email me directly using the contact details.
-                    </span>
-                  </div>
 
                   <button
                     id="contact-submit"
