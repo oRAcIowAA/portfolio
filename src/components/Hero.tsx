@@ -260,7 +260,7 @@ export default function Hero() {
               View My Systems <ChevronRight size={16} />
             </a>
             <a
-              href="/resume.pdf"
+              href="/RESUME%20updated%202026.pdf"
               download="Owen_Robas_Resume.pdf"
               id="hero-download-resume"
               className="btn-secondary flex items-center gap-2"

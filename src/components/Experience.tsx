@@ -24,17 +24,17 @@ const timelineData: TimelineItem[] = [
     title: "On-the-Job Trainee (IT & System Developer)",
     company: "CASURECO II (CORPLAN-IT Division)",
     description:
-      "Developed the 'CASU RECO 2 ICT Asset' system from scratch. Built a complete web system to track inventory, allocation, and audit logs of IT devices (PC units, printers, and network devices) with QR/UUID scanning features.",
-    tags: ["Laravel", "MySQL", "Bootstrap", "QR Scanning", "Inventory Management"],
+      "Developed the Casureco ICT Tracking Inventory Equipment System (CITIES), an information system tracking the complete lifecycle of IT equipment (computers, printers, network devices, and mobile units) with inventory management, assignment tracking, audit history, a live dashboard, and QR/UUID scanning.",
+    tags: ["Laravel", "MySQL", "Bootstrap", "QR/UUID Scanning", "Inventory Management"],
     type: "work",
   },
   {
-    year: "2024",
+    year: "2024 – Present",
     title: "Freelance System Developer",
     company: "Self-Employed",
     description:
-      "Designed and developed the 'SSC Automated Email Sender System', an automated notification utility that distributes announcements and meeting reminders to registered members' emails.",
-    tags: ["PHP", "JavaScript", "PHPMailer", "MySQL", "Automation"],
+      "Built the SSC Automated Email Sender System using n8n and webhooks for scheduled announcements and reminders, an offline Flutter MP3 Music Player Application with lyrics and queue management, and AcuPoint Quest – a browser-based 3D Acupuncture Learning Game.",
+    tags: ["n8n", "Webhooks", "API Integrations", "Flutter", "PHP", "MySQL"],
     type: "work",
   },
   {

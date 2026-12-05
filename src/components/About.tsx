@@ -17,7 +17,11 @@ const techStack = [
   { name: "CSS3", color: "#4f72ff", icon: "🎨" },
   { name: "JavaScript", color: "#f59e0b", icon: "⚡" },
   { name: "ASP.NET Core", color: "#6366f1", icon: "💻" },
+  { name: "n8n", color: "#ea4b71", icon: "🔄" },
+  { name: "Webhooks", color: "#10b981", icon: "🪝" },
+  { name: "Firebase", color: "#f59e0b", icon: "🔥" },
   { name: "MySQL", color: "#4f72ff", icon: "💾" },
+  { name: "SQLite", color: "#38bdf8", icon: "🗄️" },
   { name: "Git & GitHub", color: "#e2e8f0", icon: "🐙" },
   { name: "VS Code", color: "#06b6d4", icon: "📝" },
 ];
@@ -124,33 +128,20 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right: Avatar + decoration */}
+          {/* Right: Core Expertise */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col items-center gap-6"
+            className="flex flex-col gap-6"
           >
-            {/* Avatar placeholder */}
-            <div className="relative">
-              <div className="w-64 h-64 rounded-3xl bg-gradient-to-br from-[#4f72ff]/10 to-[#8b5cf6]/10 border border-border flex items-center justify-center text-8xl shadow-lg relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#4f72ff]/5 to-[#8b5cf6]/5" />
-                <span className="relative z-10">👨‍💻</span>
-              </div>
-              {/* Floating badge */}
-              <div className="absolute -bottom-3 -right-3 glass-card rounded-xl px-3 py-2 flex items-center gap-2">
-                <div className="w-2 h-2 bg-[#10b981] rounded-full animate-pulse" />
-                <span className="text-xs font-medium text-[#10b981]">Available</span>
-              </div>
-            </div>
-
             {/* Quick skills highlight */}
             <div className="w-full glass-card rounded-2xl p-5">
               <p className="text-xs font-mono text-[#4f72ff] mb-3 uppercase tracking-widest">
                 Core Expertise
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Web Development", "Mobile Applications", "Database Management", "IP & Network Config", "Hardware Troubleshooting", "Systems Administration"].map((skill) => (
+                {["Web Development", "Mobile Applications", "n8n Automation", "Webhooks & APIs", "Database Management", "IP & Network Config", "Hardware Troubleshooting", "Systems Administration"].map((skill) => (
                   <span
                     key={skill}
                     className="px-3 py-1 text-xs font-medium rounded-full bg-[#4f72ff]/10 text-[#4f72ff] border border-[#4f72ff]/20"
